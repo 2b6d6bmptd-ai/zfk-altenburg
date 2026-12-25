@@ -1,105 +1,2404 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12372a">
-  <title>ZfK Altenburg | Trainingsplan 2027</title>
-  <meta name="description" content="Trainingsplan und Informationen des ZfK Altenburg für 2027.">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Aikido Jugendtraining 2027</title>
+    <style>
+        :root {
+            --bg: #f4f4f2;
+            --card: #fff;
+            --fg: #1c1c1e;
+            --mu: #666;
+            --line: #ddd
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                --bg: #111214;
+                --card: #1d1e21;
+                --fg: #eee;
+                --mu: #a5a5aa;
+                --line: #333
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 16px/1.4 system-ui, -apple-system, sans-serif
+        }
+
+        .wrap {
+            max-width: 640px;
+            margin: auto;
+            padding: 0 12px 40px
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            margin: 14px 0 8px
+        }
+
+        h2 {
+            font-size: 1.05rem;
+            margin: 22px 0 8px
+        }
+
+        input[type=radio] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            padding: 8px 0;
+            z-index: 2;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .seg {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px
+        }
+
+        .seg label {
+            text-align: center;
+            padding: 9px 2px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--card);
+            font-size: .78rem;
+            cursor: pointer
+        }
+
+        #all:checked~.bar label[for=all],
+        #ga:checked~.bar label[for=ga],
+        #gb:checked~.bar label[for=gb],
+        #gc:checked~.bar label[for=gc] {
+            background: var(--fg);
+            color: var(--bg);
+            font-weight: 700
+        }
+
+        .months {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-top: 8px
+        }
+
+        .months a {
+            flex: none;
+            padding: 5px 11px;
+            border-radius: 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--fg);
+            text-decoration: none;
+            font-size: .85rem
+        }
+
+        section {
+            scroll-margin-top: 100px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            margin: 7px 0;
+            border-left: 6px solid #999;
+            scroll-margin-top: 110px
+        }
+
+        .v {
+            border-color: #3b82d6
+        }
+
+        .h {
+            border-color: #e08a1e
+        }
+
+        .s {
+            border-color: #3f9e4d
+        }
+
+        .p {
+            border-color: #d23b3b;
+            background: #d23b3b22
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            padding: 10px 12px;
+            align-items: center;
+            list-style: none;
+            cursor: pointer
+        }
+
+        .flat .row {
+            cursor: default
+        }
+
+        summary::-webkit-details-marker {
+            display: none
+        }
+
+        details .row:after {
+            content: "▾";
+            margin-left: auto;
+            color: var(--mu)
+        }
+
+        details[open] .row:after {
+            content: "▴"
+        }
+
+        .d {
+            flex: none;
+            width: 52px;
+            text-align: center;
+            color: var(--mu);
+            font-size: .8rem
+        }
+
+        .d b {
+            display: block;
+            color: var(--fg);
+            font-size: .95rem
+        }
+
+        .t {
+            min-width: 0;
+            flex: 1
+        }
+
+        .t strong {
+            display: block;
+            font-size: .95rem
+        }
+
+        .t small {
+            color: var(--mu)
+        }
+
+        .in {
+            padding: 0 12px 12px
+        }
+
+        .step {
+            margin: 0 0 8px;
+            color: var(--mu);
+            font-size: .85rem
+        }
+
+        .g {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin: 6px 0
+        }
+
+        .g h4 {
+            margin: 0 0 2px;
+            font-size: .75rem;
+            color: var(--mu)
+        }
+
+        .g p {
+            margin: 0
+        }
+
+        #ga:checked~main .g:not(.a),
+        #gb:checked~main .g:not(.b),
+        #gc:checked~main .g:not(.c) {
+            display: none
+        }
+
+        dl {
+            margin: 8px 0 0
+        }
+
+        dt {
+            font-size: .75rem;
+            color: var(--mu);
+            margin-top: 6px
+        }
+
+        dd {
+            margin: 0
+        }
+
+        .holiday {
+            border: 2px dashed #8e6cc9;
+            background: #8e6cc91f;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 7px 0
+        }
+
+        .holiday span {
+            display: block;
+            font-size: .85rem;
+            color: var(--mu)
+        }
+
+        .next {
+            outline: 3px solid var(--fg)
+        }
+
+        .jump {
+            display: none;
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--fg);
+            color: var(--bg);
+            font: inherit;
+            font-weight: 700
+        }
+
+        .rules {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 10px
+        }
+
+        .legend {
+            font-size: .8rem;
+            color: var(--mu);
+            margin: 8px 0
+        }
+
+        .legend i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin: 0 4px 0 10px
+        }
+    </style>
 </head>
+
 <body>
-  <header class="hero">
-    <nav class="nav container" aria-label="Hauptnavigation">
-      <a class="brand" href="#top" aria-label="ZfK Altenburg Startseite">
-        <span class="brand-mark">ZfK</span>
-        <span>Altenburg</span>
-      </a>
-      <div class="nav-links">
-        <a href="#trainingsplan">Trainingsplan</a>
-        <a href="#angebot">Angebot</a>
-        <a href="#kontakt">Kontakt</a>
-      </div>
-    </nav>
-
-    <div class="hero-content container" id="top">
-      <p class="eyebrow">Saison 2027</p>
-      <h1>Bewegung. Gemeinschaft.<br><span>Fortschritt.</span></h1>
-      <p class="hero-lead">Gemeinsames Training, klare Ziele und eine starke Gemeinschaft in Altenburg.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#trainingsplan">Zum Trainingsplan</a>
-        <a class="button button-secondary" href="#kontakt">Mitmachen</a>
-      </div>
+    <div class="wrap">
+        <h1>Aikido Jugendtraining 2027</h1>
+        <p class="legend">Mi & Fr, 18–19:30 Uhr<br><i style="background:#3b82d6;margin-left:0"></i>von vorn<i
+                style="background:#e08a1e"></i>von hinten<i style="background:#3f9e4d"></i>Schläge/Tritte<i
+                style="background:#d23b3b"></i>Prüfung<i style="background:#8e6cc9"></i>Ferien</p>
+        <button class="jump"></button>
+        <details class="rules">
+            <summary>Regeln für Trainer</summary>
+            <dl>
+                <dt>Ablauf jeder Einheit</dt>
+                <dd>Spiel, Kräftigung, Ukemi, Technik-Training, Randori &amp; Anwendung. Reihenfolge und Methodik frei.
+                </dd>
+                <dt>Verbindlich</dt>
+                <dd>Angriff, Technik-Cluster und Fokustechnik. Spiel und Kräftigung gestaltet ihr selbst.</dd>
+                <dt>Wechsel</dt>
+                <dd>Ein Block = 4 Einheiten (ca. 2 Wochen).</dd>
+                <dt>Technik zeigen</dt>
+                <dd>Jede Technik nur einmal zeigen. Höhere Gürtel machen erst mit, danach gradbezogen andere Angriffe
+                    vergeben.</dd>
+                <dt>Alle kommen voran</dt>
+                <dd>Wer seine Aufgabe sicher kann, übt die der nächsten Gruppe. „Grün:“ sind Inhalte für Grüngurte (3.
+                    Kyu).</dd>
+                <dt>Randori</dt>
+                <dd>Höhere Gürtel mit Handicap, wenn sie mit niedrigeren üben.</dd>
+                <dt>Ausgefallene Einheit</dt>
+                <dd>Nicht nachholen, mit dem aktuellen Datum weitermachen.</dd>
+                <dt>PV</dt>
+                <dd>Prüfungsvorbereitung: jede Person übt ihr Gürtelprogramm.</dd>
+                <dt>Kein Training</dt>
+                <dd>Schulferien Thüringen, 01.01., 26.03., 07.05.</dd>
+            </dl>
+        </details>
+        <input type="radio" name="g" id="all" checked><input type="radio" name="g" id="ga"><input type="radio" name="g"
+            id="gb"><input type="radio" name="g" id="gc">
+        <div class="bar">
+            <div class="seg"><label for="all">Alle</label><label for="ga">Weiß–Gelb</label><label
+                    for="gb">Gelb–Orange</label><label for="gc">Orange–Grün</label></div>
+            <nav class="months"><a href="#m1">Jan</a><a href="#m2">Feb</a><a href="#m3">Mär</a><a href="#m4">Apr</a><a
+                    href="#m5">Mai</a><a href="#m6">Jun</a><a href="#m7">Jul</a><a href="#m8">Aug</a><a
+                    href="#m9">Sep</a><a href="#m10">Okt</a><a href="#m11">Nov</a><a href="#m12">Dez</a></nav>
+        </div>
+        <main>
+            <section id="m1">
+                <h2>Januar</h2>
+                <div class="holiday"><strong>Weihnachtsferien</strong><span>bis Sa 02.01. · kein Training</span></div>
+                <details class="card v" data-date="2027-01-06">
+                    <summary class="row"><span class="d"><b>06.01.</b>Mi</span><span class="t"><strong>Tai-Sabaki /
+                                Tenkan-Ashi</strong><small>Von vorn · Ausweichen &amp; Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 1 · Schritt 1 · Einführen</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tai-Sabaki und Tsugi-Ashi vor und zurück</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-, Tenkan-, Tsugi-Ashi in Kombinationen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Sabaki mit Folgetechnik; Grün: gegen freie Angriffe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-01-08">
+                    <summary class="row"><span class="d"><b>08.01.</b>Fr</span><span class="t"><strong>Tai-Sabaki /
+                                Tenkan-Ashi</strong><small>Von vorn · Ausweichen &amp; Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 1 · Schritt 2 · Variieren</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tai-Sabaki und Tsugi-Ashi vor und zurück · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-, Tenkan-, Tsugi-Ashi in Kombinationen · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Sabaki mit Folgetechnik; Grün: gegen freie Angriffe · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-01-13">
+                    <summary class="row"><span class="d"><b>13.01.</b>Mi</span><span class="t"><strong>Griffbefreiung
+                                Katate-, Katate-Ryote-, Mune-Tori</strong><small>Von vorn · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 1 · Schritt 3 · Zweites Thema</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Griffbefreiung Katate-, Katate-Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Befreiung gegen beidhändiges Greifen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Befreiung gegen Würgen mit Anschlusswurf</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-01-15">
+                    <summary class="row"><span class="d"><b>15.01.</b>Fr</span><span class="t"><strong>Tai-Sabaki /
+                                Tenkan-Ashi + Griffbefreiung Katate-, Katate-Ryote-, Mune-Tori</strong><small>Von vorn ·
+                                Ausweichen &amp; Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 1 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Tai-Sabaki und Tsugi-Ashi vor und zurück / Griffbefreiung Katate-,
+                                Katate-Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Irimi-, Tenkan-, Tsugi-Ashi in Kombinationen / Befreiung gegen beidhändiges
+                                Greifen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Sabaki mit Folgetechnik / Befreiung gegen Würgen mit Anschlusswurf; Grün: gegen
+                                freie Angriffe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-01-20">
+                    <summary class="row"><span class="d"><b>20.01.</b>Mi</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Von hinten · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 2 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus dem Stand, rechts und links</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Ushiro-Ryote-Tori; Grün: aus der Bewegung</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-01-22">
+                    <summary class="row"><span class="d"><b>22.01.</b>Fr</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Von hinten · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 2 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus dem Stand, rechts und links · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Ushiro-Ryote-Tori; Grün: aus der Bewegung · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-01-27">
+                    <summary class="row"><span class="d"><b>27.01.</b>Mi</span><span class="t"><strong>O-Soto-Otoshi
+                                (nach dem Eindrehen)</strong><small>Von hinten · Gerade Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 2 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus Stand, dann gegen Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>O-Soto-Otoshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>O-Soto-Otoshi als Folgetechnik nach Ausweichen und Atemi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-01-29">
+                    <summary class="row"><span class="d"><b>29.01.</b>Fr</span><span class="t"><strong>Irimi-Nage +
+                                O-Soto-Otoshi (nach dem Eindrehen)</strong><small>Von hinten · Gerade
+                                Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 2 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: O-Soto-Otoshi aus dem Stand, rechts und links / O-Soto-Otoshi aus Stand, dann
+                                gegen Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Irimi-Nage gegen Katate-Tori / O-Soto-Otoshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Irimi-Nage gegen Ushiro-Ryote-Tori / O-Soto-Otoshi als Folgetechnik nach
+                                Ausweichen und Atemi; Grün: aus der Bewegung</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m2">
+                <h2>Februar</h2>
+                <div class="holiday"><strong>Winterferien</strong><span>01.02. – 06.02. · Freies Training</span></div>
+                <details class="card s" data-date="2027-02-10">
+                    <summary class="row"><span class="d"><b>10.02.</b>Mi</span><span
+                            class="t"><strong>Kaiten-Nage</strong><small>Schläge/Stöße/Tritte ·
+                                Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 3 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ausweichen, dann O-Soto-Otoshi</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Kaiten-Nage Uchi gegen Yokomen-Uchi</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kaiten-Nage Soto gegen Shomen-Uchi, Shomen-Tsuki</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-02-12">
+                    <summary class="row"><span class="d"><b>12.02.</b>Fr</span><span
+                            class="t"><strong>Kaiten-Nage</strong><small>Schläge/Stöße/Tritte ·
+                                Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 3 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ausweichen, dann O-Soto-Otoshi · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Kaiten-Nage Uchi gegen Yokomen-Uchi · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kaiten-Nage Soto gegen Shomen-Uchi, Shomen-Tsuki · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-02-17">
+                    <summary class="row"><span class="d"><b>17.02.</b>Mi</span><span
+                            class="t"><strong>Shiho-Nage</strong><small>Schläge/Stöße/Tritte · Dreh-Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 3 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Shiho-Nage gegen Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Shiho-Nage gegen Yokomen-Uchi</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Shiho-Nage gegen Yokomen-Uchi aus der Bewegung; Grün: Koshi-Nage gegen Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-02-19">
+                    <summary class="row"><span class="d"><b>19.02.</b>Fr</span><span class="t"><strong>Kaiten-Nage +
+                                Shiho-Nage</strong><small>Schläge/Stöße/Tritte · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 3 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Ausweichen, dann O-Soto-Otoshi / Shiho-Nage gegen Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Kaiten-Nage Uchi gegen Yokomen-Uchi / Shiho-Nage gegen Yokomen-Uchi</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Kaiten-Nage Soto gegen Shomen-Uchi, Shomen-Tsuki / Shiho-Nage gegen Yokomen-Uchi
+                                aus der Bewegung; Grün: Koshi-Nage gegen Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-02-24">
+                    <summary class="row"><span class="d"><b>24.02.</b>Mi</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Von vorn · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 4 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-, Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae mit Ausweichen gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ude-Osae aus der Bewegung, Übergang zu Kote-Mawashi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-02-26">
+                    <summary class="row"><span class="d"><b>26.02.</b>Fr</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Von vorn · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 4 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-, Katate-Ryote-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae mit Ausweichen gegen Ryote-, Mune-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ude-Osae aus der Bewegung, Übergang zu Kote-Mawashi · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m3">
+                <h2>März</h2>
+                <details class="card v" data-date="2027-03-03">
+                    <summary class="row"><span class="d"><b>03.03.</b>Mi</span><span
+                            class="t"><strong>Kote-Mawashi</strong><small>Von vorn · Katame-Waza</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 4 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae (Tenkan); Kote-Mawashi gegen Katate-Tori kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kote-Mawashi gegen Katate-, Ryote-, Mune-Tori; Grün: Kote-Hineri gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-03-05">
+                    <summary class="row"><span class="d"><b>05.03.</b>Fr</span><span class="t"><strong>Ude-Osae +
+                                Kote-Mawashi</strong><small>Von vorn · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 4 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Ude-Osae gegen Katate-, Katate-Ryote-Tori / Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Ude-Osae mit Ausweichen gegen Ryote-, Mune-Tori / Ude-Osae (Tenkan);
+                                Kote-Mawashi gegen Katate-Tori kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Ude-Osae aus der Bewegung, Übergang zu Kote-Mawashi / Kote-Mawashi gegen
+                                Katate-, Ryote-, Mune-Tori; Grün: Kote-Hineri gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card y" data-date="2027-03-10">
+                    <summary class="row"><span class="d"><b>10.03.</b>Mi</span><span
+                            class="t"><strong>Prüfungsvorbereitung</strong><small>Eigenes Gürtelprogramm</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Prüfungsvorbereitung</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Programm 6. Kyu und 5. Kyu (Gelb)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Programm 5. Kyu Stufen und 4. Kyu (Orange)</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Programm 4. Kyu Stufen und Grün; Grün: 3. Kyu, 1. Stufe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Jede Gruppe: Formen ihres Programms</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>nach Wahl</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Angriffe laut Gürtelprogramm</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card y" data-date="2027-03-12">
+                    <summary class="row"><span class="d"><b>12.03.</b>Fr</span><span
+                            class="t"><strong>Prüfungsvorbereitung</strong><small>Eigenes Gürtelprogramm</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Prüfungsvorbereitung</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Programm 6. Kyu und 5. Kyu (Gelb)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Programm 5. Kyu Stufen und 4. Kyu (Orange)</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Programm 4. Kyu Stufen und Grün; Grün: 3. Kyu, 1. Stufe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Jede Gruppe: Formen ihres Programms</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>nach Wahl</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Angriffe laut Gürtelprogramm</dd>
+                        </dl>
+                    </div>
+                </details>
+                <div class="card p flat" data-date="2027-03-17">
+                    <div class="row"><span class="d"><b>17.03.</b>Mi</span><span
+                            class="t"><strong>Gürtelprüfung</strong><small>Trainer freiwillig</small></span></div>
+                </div>
+                <div class="card x flat" data-date="2027-03-19">
+                    <div class="row"><span class="d"><b>19.03.</b>Fr</span><span class="t"><strong>Spiel &amp; neue
+                                Gürtel</strong><small>Alle gemeinsam</small></span></div>
+                </div>
+                <div class="holiday"><strong>Osterferien</strong><span>22.03. – 03.04. (mit Karfreitag 26.03.) · kein
+                        Training</span></div>
+            </section>
+            <section id="m4">
+                <h2>April</h2>
+                <details class="card h" data-date="2027-04-07">
+                    <summary class="row"><span class="d"><b>07.04.</b>Mi</span><span
+                            class="t"><strong>Ushiro-Sabaki</strong><small>Von hinten · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 5 · Schritt 1 · Einführen</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tenkan-Ashi aus Handgelenksgriff</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ushiro-Sabaki</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ushiro-Sabaki mit Folgetechnik</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-04-09">
+                    <summary class="row"><span class="d"><b>09.04.</b>Fr</span><span
+                            class="t"><strong>Ushiro-Sabaki</strong><small>Von hinten · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 5 · Schritt 2 · Variieren</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tenkan-Ashi aus Handgelenksgriff · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ushiro-Sabaki · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ushiro-Sabaki mit Folgetechnik · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-04-14">
+                    <summary class="row"><span class="d"><b>14.04.</b>Mi</span><span class="t"><strong>Befreiung aus
+                                Umklammerung von hinten</strong><small>Von hinten · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 5 · Schritt 3 · Zweites Thema</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Griffbefreiung Katate-Tori mit Tenkan</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Befreiung aus Umklammerung von hinten</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Umklammerung von hinten: Befreiung, Atemi, Wurf</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-04-16">
+                    <summary class="row"><span class="d"><b>16.04.</b>Fr</span><span class="t"><strong>Ushiro-Sabaki +
+                                Befreiung aus Umklammerung von hinten</strong><small>Von hinten · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 5 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Tenkan-Ashi aus Handgelenksgriff / Griffbefreiung Katate-Tori mit Tenkan</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Ushiro-Sabaki / Befreiung aus Umklammerung von hinten</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Ushiro-Sabaki mit Folgetechnik / Umklammerung von hinten: Befreiung, Atemi, Wurf
+                            </p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-04-21">
+                    <summary class="row"><span class="d"><b>21.04.</b>Mi</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Schläge/Stöße/Tritte · Gerade
+                                Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 6 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi gegen Schieben und Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-Ryote-Tori, dann aus Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Shomen-, Yokomen-Uchi, Shomen-Tsuki</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-04-23">
+                    <summary class="row"><span class="d"><b>23.04.</b>Fr</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Schläge/Stöße/Tritte · Gerade
+                                Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 6 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi gegen Schieben und Ziehen · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-Ryote-Tori, dann aus Bewegung · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Shomen-, Yokomen-Uchi, Shomen-Tsuki · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-04-28">
+                    <summary class="row"><span class="d"><b>28.04.</b>Mi</span><span
+                            class="t"><strong>O-Soto-Otoshi</strong><small>Schläge/Stöße/Tritte · Gerade
+                                Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 6 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus Stand, dann gegen Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>O-Soto-Otoshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>O-Soto-Otoshi als Folgetechnik nach Ausweichen und Atemi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-04-30">
+                    <summary class="row"><span class="d"><b>30.04.</b>Fr</span><span class="t"><strong>Irimi-Nage +
+                                O-Soto-Otoshi</strong><small>Schläge/Stöße/Tritte · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 6 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: O-Soto-Otoshi gegen Schieben und Ziehen / O-Soto-Otoshi aus Stand, dann gegen
+                                Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Irimi-Nage gegen Katate-Ryote-Tori, dann aus Bewegung / O-Soto-Otoshi aus der
+                                Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Irimi-Nage gegen Shomen-, Yokomen-Uchi, Shomen-Tsuki / O-Soto-Otoshi als
+                                Folgetechnik nach Ausweichen und Atemi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m5">
+                <h2>Mai</h2>
+                <details class="card v" data-date="2027-05-05">
+                    <summary class="row"><span class="d"><b>05.05.</b>Mi</span><span
+                            class="t"><strong>Shiho-Nage</strong><small>Von vorn · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 7 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Shiho-Nage gegen Katate-, Katate-Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Shiho-Nage aus der Bewegung gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Shiho-Nage gegen Yokomen-Uchi; Grün: Koshi-Nage gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori vom Stand in die Festhalte</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <div class="holiday"><strong>Schulfreier Tag</strong><span>Fr 07.05. · kein Training</span></div>
+                <details class="card v" data-date="2027-05-12">
+                    <summary class="row"><span class="d"><b>12.05.</b>Mi</span><span
+                            class="t"><strong>Shiho-Nage</strong><small>Von vorn · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 7 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Shiho-Nage gegen Katate-, Katate-Ryote-, Mune-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Shiho-Nage aus der Bewegung gegen Ryote-, Mune-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Shiho-Nage gegen Yokomen-Uchi; Grün: Koshi-Nage gegen Ryote-, Mune-Tori · freie
+                                Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori vom Stand in die Festhalte</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-05-14">
+                    <summary class="row"><span class="d"><b>14.05.</b>Fr</span><span
+                            class="t"><strong>Kaiten-Nage</strong><small>Von vorn · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 7 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Shiho-Nage gegen Katate-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Kaiten-Nage Uchi gegen Katate-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kaiten-Nage Soto gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori vom Stand in die Festhalte</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-05-19">
+                    <summary class="row"><span class="d"><b>19.05.</b>Mi</span><span class="t"><strong>Shiho-Nage +
+                                Kaiten-Nage</strong><small>Von vorn · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 7 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Shiho-Nage gegen Katate-, Katate-Ryote-, Mune-Tori / Shiho-Nage gegen
+                                Katate-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Shiho-Nage aus der Bewegung gegen Ryote-, Mune-Tori / Kaiten-Nage Uchi gegen
+                                Katate-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Shiho-Nage gegen Yokomen-Uchi / Kaiten-Nage Soto gegen Katate-Tori; Grün:
+                                Koshi-Nage gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori vom Stand in die Festhalte</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-05-21">
+                    <summary class="row"><span class="d"><b>21.05.</b>Fr</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Von hinten · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 8 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae gegen Ushiro-Ryote-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ude-Osae gegen Ushiro-Ryokata-, Eri-Tori, Kubishime</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Runterzieh-Randori</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-05-26">
+                    <summary class="row"><span class="d"><b>26.05.</b>Mi</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Von hinten · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 8 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae gegen Ushiro-Ryote-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ude-Osae gegen Ushiro-Ryokata-, Eri-Tori, Kubishime · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Runterzieh-Randori</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-05-28">
+                    <summary class="row"><span class="d"><b>28.05.</b>Fr</span><span
+                            class="t"><strong>Kote-Mawashi</strong><small>Von hinten · Katame-Waza</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 8 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae gegen Ushiro-Ryote-Tori; Kote-Mawashi kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kote-Mawashi gegen Ushiro-Angriffe; Grün: Kote-Hineri gegen Ushiro-Ryote-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Runterzieh-Randori</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m6">
+                <h2>Juni</h2>
+                <details class="card h" data-date="2027-06-02">
+                    <summary class="row"><span class="d"><b>02.06.</b>Mi</span><span class="t"><strong>Ude-Osae +
+                                Kote-Mawashi</strong><small>Von hinten · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 8 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Ude-Osae gegen Katate-Tori / Ude-Osae gegen Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Ude-Osae gegen Ushiro-Ryote-Tori / Ude-Osae gegen Ushiro-Ryote-Tori;
+                                Kote-Mawashi kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Ude-Osae gegen Ushiro-Ryokata-, Eri-Tori, Kubishime / Kote-Mawashi gegen
+                                Ushiro-Angriffe; Grün: Kote-Hineri gegen Ushiro-Ryote-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Runterzieh-Randori</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-06-04">
+                    <summary class="row"><span class="d"><b>04.06.</b>Fr</span><span class="t"><strong>Tai-Sabaki gegen
+                                gerade Stöße</strong><small>Schläge/Stöße/Tritte · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 9 · Schritt 1 · Einführen</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tai-Sabaki gegen langsamen Angriff</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Tai-Sabaki gegen Schläge mit Hand und Faust</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Verteidigung gegen gerade Stöße</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Bankstellung umstürzen</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-06-09">
+                    <summary class="row"><span class="d"><b>09.06.</b>Mi</span><span class="t"><strong>Tai-Sabaki gegen
+                                gerade Stöße</strong><small>Schläge/Stöße/Tritte · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 9 · Schritt 2 · Variieren</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tai-Sabaki gegen langsamen Angriff · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Tai-Sabaki gegen Schläge mit Hand und Faust · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Verteidigung gegen gerade Stöße · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Bankstellung umstürzen</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-06-11">
+                    <summary class="row"><span class="d"><b>11.06.</b>Fr</span><span class="t"><strong>Weiterleiten von
+                                Schlägen (Shomen-/Yokomen-Uchi)</strong><small>Schläge/Stöße/Tritte · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 9 · Schritt 3 · Zweites Thema</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ausweichen, Atemi mit offener Hand</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Weiterleiten von Shomen-, Yokomen-Uchi</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Weiterleiten mit Anschlusstechnik; Grün: gegen Haken und Schwinger</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Bankstellung umstürzen</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-06-16">
+                    <summary class="row"><span class="d"><b>16.06.</b>Mi</span><span class="t"><strong>Tai-Sabaki gegen
+                                gerade Stöße + Weiterleiten von Schlägen
+                                (Shomen-/Yokomen-Uchi)</strong><small>Schläge/Stöße/Tritte · Ausweichen &amp;
+                                Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 9 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Tai-Sabaki gegen langsamen Angriff / Ausweichen, Atemi mit offener Hand</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Tai-Sabaki gegen Schläge mit Hand und Faust / Weiterleiten von Shomen-,
+                                Yokomen-Uchi</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Verteidigung gegen gerade Stöße / Weiterleiten mit Anschlusstechnik; Grün: gegen
+                                Haken und Schwinger</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Bankstellung umstürzen</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-06-18">
+                    <summary class="row"><span class="d"><b>18.06.</b>Fr</span><span
+                            class="t"><strong>O-Soto-Otoshi</strong><small>Von vorn · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 10 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus Stand, dann gegen Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>O-Soto-Otoshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>O-Soto-Otoshi als Folgetechnik nach Ausweichen und Atemi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Boden-Randori mit Handicap</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-06-23">
+                    <summary class="row"><span class="d"><b>23.06.</b>Mi</span><span
+                            class="t"><strong>O-Soto-Otoshi</strong><small>Von vorn · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 10 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus Stand, dann gegen Schieben/Ziehen · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>O-Soto-Otoshi aus der Bewegung · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>O-Soto-Otoshi als Folgetechnik nach Ausweichen und Atemi · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Boden-Randori mit Handicap</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-06-25">
+                    <summary class="row"><span class="d"><b>25.06.</b>Fr</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Von vorn · Gerade Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 10 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi gegen Schieben und Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-, Ryote-, Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Mune-Tori; Grün: Aus der Bewegung, freie Griffwahl</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Boden-Randori mit Handicap</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-06-30">
+                    <summary class="row"><span class="d"><b>30.06.</b>Mi</span><span class="t"><strong>O-Soto-Otoshi +
+                                Irimi-Nage</strong><small>Von vorn · Gerade Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 10 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: O-Soto-Otoshi aus Stand, dann gegen Schieben/Ziehen / O-Soto-Otoshi gegen
+                                Schieben und Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: O-Soto-Otoshi aus der Bewegung / Irimi-Nage gegen Katate-, Ryote-,
+                                Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: O-Soto-Otoshi als Folgetechnik nach Ausweichen und Atemi / Irimi-Nage gegen
+                                Mune-Tori; Grün: Aus der Bewegung, freie Griffwahl</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Boden-Randori mit Handicap</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m7">
+                <h2>Juli</h2>
+                <details class="card y" data-date="2027-07-02">
+                    <summary class="row"><span class="d"><b>02.07.</b>Fr</span><span
+                            class="t"><strong>Prüfungsvorbereitung</strong><small>Eigenes Gürtelprogramm</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Prüfungsvorbereitung</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Programm 6. Kyu und 5. Kyu (Gelb)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Programm 5. Kyu Stufen und 4. Kyu (Orange)</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Programm 4. Kyu Stufen und Grün; Grün: 3. Kyu, 1. Stufe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Jede Gruppe: Formen ihres Programms</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>nach Wahl</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Angriffe laut Gürtelprogramm</dd>
+                        </dl>
+                    </div>
+                </details>
+                <div class="card p flat" data-date="2027-07-07">
+                    <div class="row"><span class="d"><b>07.07.</b>Mi</span><span
+                            class="t"><strong>Gürtelprüfung</strong><small>Trainer freiwillig</small></span></div>
+                </div>
+                <div class="card x flat" data-date="2027-07-09">
+                    <div class="row"><span class="d"><b>09.07.</b>Fr</span><span class="t"><strong>Spiel &amp; neue
+                                Gürtel</strong><small>Alle gemeinsam</small></span></div>
+                </div>
+                <div class="holiday"><strong>Sommerferien</strong><span>10.07. – 20.08. · Freies Training</span></div>
+            </section>
+            <section id="m8">
+                <h2>August</h2>
+                <details class="card h" data-date="2027-08-25">
+                    <summary class="row"><span class="d"><b>25.08.</b>Mi</span><span
+                            class="t"><strong>Shiho-Nage</strong><small>Von hinten · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 11 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Shiho-Nage gegen Katate-Tori (von vorn)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Shiho-Nage gegen Ushiro-Ryote-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Shiho-Nage gegen Ushiro-Ryote-Tori aus der Bewegung; Grün: Koshi-Nage gegen
+                                Yoko-Kubi-Shime</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-08-27">
+                    <summary class="row"><span class="d"><b>27.08.</b>Fr</span><span
+                            class="t"><strong>Shiho-Nage</strong><small>Von hinten · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 11 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Shiho-Nage gegen Katate-Tori (von vorn) · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Shiho-Nage gegen Ushiro-Ryote-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Shiho-Nage gegen Ushiro-Ryote-Tori aus der Bewegung; Grün: Koshi-Nage gegen
+                                Yoko-Kubi-Shime · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m9">
+                <h2>September</h2>
+                <details class="card h" data-date="2027-09-01">
+                    <summary class="row"><span class="d"><b>01.09.</b>Mi</span><span
+                            class="t"><strong>Uki-Goshi</strong><small>Von hinten · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 11 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Uki-Goshi aus dem Stand</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Uki-Goshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Uki-Goshi gegen Angriff aus der Bewegung; Grün: Koshi-Nage gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-09-03">
+                    <summary class="row"><span class="d"><b>03.09.</b>Fr</span><span class="t"><strong>Shiho-Nage +
+                                Uki-Goshi</strong><small>Von hinten · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 11 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Shiho-Nage gegen Katate-Tori (von vorn) / Uki-Goshi aus dem Stand</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Shiho-Nage gegen Ushiro-Ryote-Tori / Uki-Goshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Shiho-Nage gegen Ushiro-Ryote-Tori aus der Bewegung / Uki-Goshi gegen Angriff
+                                aus der Bewegung; Grün: Koshi-Nage gegen Yoko-Kubi-Shime</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Sumo (Gleichgewicht im Stand)</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-09-08">
+                    <summary class="row"><span class="d"><b>08.09.</b>Mi</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Schläge/Stöße/Tritte · Katame-Waza</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 12 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae gegen Yokomen-, Shomen-Uchi, Shomen-Tsuki</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kote-Mawashi gegen Yokomen-, Shomen-Uchi, Shomen-Tsuki</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-09-10">
+                    <summary class="row"><span class="d"><b>10.09.</b>Fr</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Schläge/Stöße/Tritte · Katame-Waza</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 12 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Mune-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae gegen Yokomen-, Shomen-Uchi, Shomen-Tsuki · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kote-Mawashi gegen Yokomen-, Shomen-Uchi, Shomen-Tsuki · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-09-15">
+                    <summary class="row"><span class="d"><b>15.09.</b>Mi</span><span
+                            class="t"><strong>Kote-Mawashi</strong><small>Schläge/Stöße/Tritte ·
+                                Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 12 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae gegen Shomen-Uchi; Kote-Mawashi kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kote-Mawashi gegen Yokomen-Uchi, Shomen-Tsuki; Grün: Kote-Hineri gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-09-17">
+                    <summary class="row"><span class="d"><b>17.09.</b>Fr</span><span class="t"><strong>Ude-Osae +
+                                Kote-Mawashi</strong><small>Schläge/Stöße/Tritte · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 12 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Ude-Osae gegen Yokomen-, Shomen-Uchi, Shomen-Tsuki / Ude-Osae gegen Shomen-Uchi;
+                                Kote-Mawashi kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Kote-Mawashi gegen Yokomen-, Shomen-Uchi, Shomen-Tsuki / Kote-Mawashi gegen
+                                Yokomen-Uchi, Shomen-Tsuki; Grün: Kote-Hineri gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Ushiro-Ukemi · ab Gelb über Hindernis</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Mune-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-09-22">
+                    <summary class="row"><span class="d"><b>22.09.</b>Mi</span><span class="t"><strong>Irimi- und
+                                Tsugi-Ashi</strong><small>Von vorn · Ausweichen &amp; Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 13 · Schritt 1 · Einführen</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tai-Sabaki, Tenkan-Ashi</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-, Tsugi-Ashi in Kombinationen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Sabaki mit Folgetechnik; Grün: gegen freie Angriffe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-09-24">
+                    <summary class="row"><span class="d"><b>24.09.</b>Fr</span><span class="t"><strong>Irimi- und
+                                Tsugi-Ashi</strong><small>Von vorn · Ausweichen &amp; Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 13 · Schritt 2 · Variieren</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Tai-Sabaki, Tenkan-Ashi · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-, Tsugi-Ashi in Kombinationen · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Sabaki mit Folgetechnik; Grün: gegen freie Angriffe · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-09-29">
+                    <summary class="row"><span class="d"><b>29.09.</b>Mi</span><span class="t"><strong>Befreiung aus
+                                Umklammerung von vorn</strong><small>Von vorn · Ausweichen &amp; Befreien</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 13 · Schritt 3 · Zweites Thema</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Griffbefreiung Katate-Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Befreiung aus Umklammerung von vorn</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Umklammerung von vorn mit Anschlusswurf</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m10">
+                <h2>Oktober</h2>
+                <details class="card v" data-date="2027-10-01">
+                    <summary class="row"><span class="d"><b>01.10.</b>Fr</span><span class="t"><strong>Irimi- und
+                                Tsugi-Ashi + Befreiung aus Umklammerung von vorn</strong><small>Von vorn · Ausweichen
+                                &amp; Befreien</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 13 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Tai-Sabaki, Tenkan-Ashi / Griffbefreiung Katate-Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Irimi-, Tsugi-Ashi in Kombinationen / Befreiung aus Umklammerung von vorn</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Sabaki mit Folgetechnik / Umklammerung von vorn mit Anschlusswurf; Grün: gegen
+                                freie Angriffe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Ukemi · sonst: Ushiro-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori: schwarzes Loch</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <div class="card p flat" data-date="2027-10-06">
+                    <div class="row"><span class="d"><b>06.10.</b>Mi</span><span
+                            class="t"><strong>Gürtelprüfung</strong><small>Trainer freiwillig</small></span></div>
+                </div>
+                <div class="card x flat" data-date="2027-10-08">
+                    <div class="row"><span class="d"><b>08.10.</b>Fr</span><span class="t"><strong>Spiel &amp; neue
+                                Gürtel</strong><small>Alle gemeinsam</small></span></div>
+                </div>
+                <div class="holiday"><strong>Herbstferien</strong><span>09.10. – 23.10. · Freies Training</span></div>
+                <details class="card h" data-date="2027-10-27">
+                    <summary class="row"><span class="d"><b>27.10.</b>Mi</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Von hinten · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 14 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus dem Stand, rechts und links</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Ushiro-Ryote-Tori; Grün: aus der Bewegung</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-10-29">
+                    <summary class="row"><span class="d"><b>29.10.</b>Fr</span><span
+                            class="t"><strong>Irimi-Nage</strong><small>Von hinten · Gerade Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 14 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus dem Stand, rechts und links · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Irimi-Nage gegen Katate-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Irimi-Nage gegen Ushiro-Ryote-Tori; Grün: aus der Bewegung · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m11">
+                <h2>November</h2>
+                <details class="card h" data-date="2027-11-03">
+                    <summary class="row"><span class="d"><b>03.11.</b>Mi</span><span class="t"><strong>O-Soto-Otoshi
+                                (nach dem Eindrehen)</strong><small>Von hinten · Gerade Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 14 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>O-Soto-Otoshi aus Stand, dann gegen Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>O-Soto-Otoshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>O-Soto-Otoshi als Folgetechnik nach Ausweichen und Atemi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card h" data-date="2027-11-05">
+                    <summary class="row"><span class="d"><b>05.11.</b>Fr</span><span class="t"><strong>Irimi-Nage +
+                                O-Soto-Otoshi (nach dem Eindrehen)</strong><small>Von hinten · Gerade
+                                Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 14 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: O-Soto-Otoshi aus dem Stand, rechts und links / O-Soto-Otoshi aus Stand, dann
+                                gegen Schieben/Ziehen</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Irimi-Nage gegen Katate-Tori / O-Soto-Otoshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Irimi-Nage gegen Ushiro-Ryote-Tori / O-Soto-Otoshi als Folgetechnik nach
+                                Ausweichen und Atemi; Grün: aus der Bewegung</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Yoko-/Ushiro-Ukemi · sonst: Mae-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Kesa-Gatame halten &amp; befreien</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Ushiro-Ryote-, Ryokata-, Eri-Tori, Kubishime</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-11-10">
+                    <summary class="row"><span class="d"><b>10.11.</b>Mi</span><span
+                            class="t"><strong>Kaiten-Nage</strong><small>Schläge/Stöße/Tritte ·
+                                Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 15 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ausweichen, dann O-Soto-Otoshi</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Kaiten-Nage Uchi gegen Yokomen-Uchi</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kaiten-Nage Soto gegen Shomen-Uchi, Shomen-Tsuki</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-11-12">
+                    <summary class="row"><span class="d"><b>12.11.</b>Fr</span><span
+                            class="t"><strong>Kaiten-Nage</strong><small>Schläge/Stöße/Tritte ·
+                                Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 15 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ausweichen, dann O-Soto-Otoshi · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Kaiten-Nage Uchi gegen Yokomen-Uchi · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kaiten-Nage Soto gegen Shomen-Uchi, Shomen-Tsuki · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-11-17">
+                    <summary class="row"><span class="d"><b>17.11.</b>Mi</span><span
+                            class="t"><strong>Uki-Goshi</strong><small>Schläge/Stöße/Tritte · Dreh-Würfe</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 15 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Uki-Goshi aus dem Stand</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Uki-Goshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Uki-Goshi gegen Angriff aus der Bewegung; Grün: Koshi-Nage gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card s" data-date="2027-11-19">
+                    <summary class="row"><span class="d"><b>19.11.</b>Fr</span><span class="t"><strong>Kaiten-Nage +
+                                Uki-Goshi</strong><small>Schläge/Stöße/Tritte · Dreh-Würfe</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 15 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Ausweichen, dann O-Soto-Otoshi / Uki-Goshi aus dem Stand</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Kaiten-Nage Uchi gegen Yokomen-Uchi / Uki-Goshi aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Kaiten-Nage Soto gegen Shomen-Uchi, Shomen-Tsuki / Uki-Goshi gegen Angriff aus
+                                der Bewegung; Grün: Koshi-Nage gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Anfänger: Ushiro-Mawaru-Ukemi · sonst: Mae-Mawaru-Ukemi</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Randori am Boden</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Shomen-Uchi, Yokomen-Uchi, Shomen-Tsuki, Mae-Geri</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-11-24">
+                    <summary class="row"><span class="d"><b>24.11.</b>Mi</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Von vorn · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 16 · Schritt 1 · Einführen (Irimi)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-, Katate-Ryote-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae mit Ausweichen gegen Ryote-, Mune-Tori</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ude-Osae aus der Bewegung, Übergang zu Kote-Mawashi</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-11-26">
+                    <summary class="row"><span class="d"><b>26.11.</b>Fr</span><span
+                            class="t"><strong>Ude-Osae</strong><small>Von vorn · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 16 · Schritt 2 · Variieren (Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Katate-, Katate-Ryote-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae mit Ausweichen gegen Ryote-, Mune-Tori · aus der Bewegung</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Ude-Osae aus der Bewegung, Übergang zu Kote-Mawashi · freie Angriffsstärke</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+            <section id="m12">
+                <h2>Dezember</h2>
+                <details class="card v" data-date="2027-12-01">
+                    <summary class="row"><span class="d"><b>01.12.</b>Mi</span><span
+                            class="t"><strong>Kote-Mawashi</strong><small>Von vorn · Katame-Waza</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Block 16 · Schritt 3 · Zweite Technik (Irimi + Tenkan)</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Ude-Osae (Tenkan); Kote-Mawashi gegen Katate-Tori kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Kote-Mawashi gegen Katate-, Ryote-, Mune-Tori; Grün: Kote-Hineri gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card v" data-date="2027-12-03">
+                    <summary class="row"><span class="d"><b>03.12.</b>Fr</span><span class="t"><strong>Ude-Osae +
+                                Kote-Mawashi</strong><small>Von vorn · Katame-Waza</small></span></summary>
+                    <div class="in">
+                        <p class="step">Block 16 · Schritt 4 · Anwenden im Randori</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Randori: Ude-Osae gegen Katate-, Katate-Ryote-Tori / Ude-Osae gegen Mune-Tori</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Randori: Ude-Osae mit Ausweichen gegen Ryote-, Mune-Tori / Ude-Osae (Tenkan);
+                                Kote-Mawashi gegen Katate-Tori kennenlernen</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Randori: Ude-Osae aus der Bewegung, Übergang zu Kote-Mawashi / Kote-Mawashi gegen
+                                Katate-, Ryote-, Mune-Tori; Grün: Kote-Hineri gegen Katate-Tori</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Yoko-Ukemi · Orange–Grün: gesprungen</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>Do-Jime / Tate-Shiho-Gatame</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Katate-Tori, Katate-Ryote-Tori, Ryote-Tori, Mune-Tori</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card y" data-date="2027-12-08">
+                    <summary class="row"><span class="d"><b>08.12.</b>Mi</span><span
+                            class="t"><strong>Prüfungsvorbereitung</strong><small>Eigenes Gürtelprogramm</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Prüfungsvorbereitung</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Programm 6. Kyu und 5. Kyu (Gelb)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Programm 5. Kyu Stufen und 4. Kyu (Orange)</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Programm 4. Kyu Stufen und Grün; Grün: 3. Kyu, 1. Stufe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Jede Gruppe: Formen ihres Programms</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>nach Wahl</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Angriffe laut Gürtelprogramm</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card y" data-date="2027-12-10">
+                    <summary class="row"><span class="d"><b>10.12.</b>Fr</span><span
+                            class="t"><strong>Prüfungsvorbereitung</strong><small>Eigenes Gürtelprogramm</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Prüfungsvorbereitung</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Programm 6. Kyu und 5. Kyu (Gelb)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Programm 5. Kyu Stufen und 4. Kyu (Orange)</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Programm 4. Kyu Stufen und Grün; Grün: 3. Kyu, 1. Stufe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Jede Gruppe: Formen ihres Programms</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>nach Wahl</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Angriffe laut Gürtelprogramm</dd>
+                        </dl>
+                    </div>
+                </details>
+                <details class="card y" data-date="2027-12-15">
+                    <summary class="row"><span class="d"><b>15.12.</b>Mi</span><span
+                            class="t"><strong>Prüfungsvorbereitung</strong><small>Eigenes Gürtelprogramm</small></span>
+                    </summary>
+                    <div class="in">
+                        <p class="step">Prüfungsvorbereitung</p>
+                        <div class="g a">
+                            <h4>Anfänger bis Gelb-Weiß-Gelb</h4>
+                            <p>Programm 6. Kyu und 5. Kyu (Gelb)</p>
+                        </div>
+                        <div class="g b">
+                            <h4>Gelb bis Orange-Weiß-Orange</h4>
+                            <p>Programm 5. Kyu Stufen und 4. Kyu (Orange)</p>
+                        </div>
+                        <div class="g c">
+                            <h4>Orange bis Grün</h4>
+                            <p>Programm 4. Kyu Stufen und Grün; Grün: 3. Kyu, 1. Stufe</p>
+                        </div>
+                        <dl>
+                            <dt>Ukemi</dt>
+                            <dd>Jede Gruppe: Formen ihres Programms</dd>
+                            <dt>Randori / Boden</dt>
+                            <dd>nach Wahl</dd>
+                            <dt>Mögliche Angriffe</dt>
+                            <dd>Angriffe laut Gürtelprogramm</dd>
+                        </dl>
+                    </div>
+                </details>
+                <div class="card x flat" data-date="2027-12-17">
+                    <div class="row"><span class="d"><b>17.12.</b>Fr</span><span class="t"><strong>Spielstunde zum
+                                Jahresabschluss</strong><small>Alle gemeinsam</small></span></div>
+                </div>
+                <div class="card p flat" data-date="2027-12-22">
+                    <div class="row"><span class="d"><b>22.12.</b>Mi</span><span
+                            class="t"><strong>Gürtelprüfung</strong><small>Trainer freiwillig</small></span></div>
+                </div>
+                <div class="holiday"><strong>Weihnachtsferien</strong><span>23.12. – 31.12. · kein Training</span></div>
+            </section>
+        </main>
     </div>
-  </header>
-
-  <main>
-    <section class="stats" aria-label="Highlights">
-      <div class="container stats-grid">
-        <div><strong>2027</strong><span>Saison</span></div>
-        <div><strong>Alle</strong><span>Altersgruppen</span></div>
-        <div><strong>Gemeinsam</strong><span>Trainieren</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="trainingsplan">
-      <div class="container">
-        <p class="eyebrow dark">Aktuelles Programm</p>
-        <h2>Trainingsplan</h2>
-        <div class="schedule-grid">
-          <article class="schedule-card">
-            <div class="day">Montag</div>
-            <div class="time">18:00–19:30 Uhr</div>
-            <h3>Kraft & Ausdauer</h3>
-            <p>Ganzheitliches Training für Leistungsaufbau und Fitness.</p>
-          </article>
-          <article class="schedule-card featured">
-            <div class="day">Mittwoch</div>
-            <div class="time">18:00–19:30 Uhr</div>
-            <h3>Gruppentraining</h3>
-            <p>Gemeinsame Einheiten mit abwechslungsreichen Übungen.</p>
-          </article>
-          <article class="schedule-card">
-            <div class="day">Freitag</div>
-            <div class="time">17:30–19:00 Uhr</div>
-            <h3>Technik & Beweglichkeit</h3>
-            <p>Saubere Abläufe, Mobilität und gezieltes Athletiktraining.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section offer" id="angebot">
-      <div class="container offer-grid">
-        <div>
-          <p class="eyebrow dark">Unser Angebot</p>
-          <h2>Für jedes Leistungsniveau</h2>
-        </div>
-        <div class="offer-list">
-          <article><span>01</span><div><h3>Regelmäßiges Training</h3><p>Strukturierte Einheiten mit klaren Trainingszielen.</p></div></article>
-          <article><span>02</span><div><h3>Gemeinschaft</h3><p>Unterstützung und Motivation im Team.</p></div></article>
-          <article><span>03</span><div><h3>Persönliche Entwicklung</h3><p>Fortschritt durch individuelle Betreuung.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" id="kontakt">
-      <div class="container cta-content">
-        <p class="eyebrow">Jetzt dabei sein</p>
-        <h2>Bereit für die Saison 2027?</h2>
-        <p>Kontaktiere uns für Zeiten, Teilnahmevoraussetzungen und weitere Informationen.</p>
-        <a class="button button-light" href="mailto:kontakt@example.org">Kontakt aufnehmen</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-grid">
-      <div class="brand footer-brand"><span class="brand-mark">ZfK</span><span>Altenburg</span></div>
-      <p>Trainingsplan 2027</p>
-      <a href="#top">Nach oben ↑</a>
-    </div>
-  </footer>
-  <script src="script.js"></script>
+    <script>
+        var n = new Date(), t = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+        var c = [].find.call(document.querySelectorAll("[data-date]"), function (x) {return x.dataset.date >= t});
+        if (c) {
+            c.classList.add("next"); var b = document.querySelector(".jump"); b.style.display = "block";
+            var p = c.dataset.date.split("-"); b.textContent = "Nächstes Training: " + p[2] + "." + p[1] + ". anzeigen";
+            b.onclick = function () {if (c.tagName == "DETAILS") c.open = true; c.scrollIntoView({block: "start"})}
+        }
+        try {
+            var k = localStorage.getItem("gruppe"); if (k) document.getElementById(k).checked = true;
+            document.querySelectorAll("input[name=g]").forEach(function (r) {r.onchange = function () {localStorage.setItem("gruppe", r.id)}})
+        } catch (e) { }
+    </script>
 </body>
+
 </html>
